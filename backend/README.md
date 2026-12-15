@@ -24,13 +24,13 @@ CORS_ORIGINS=http://localhost:5173
 
 ## Running Locally
 
-Start PostgreSQL and the backend together from the repository root with Docker Compose:
+Start PostgreSQL and the backend together from the repository root with Docker Compose (or `just up`):
 
 ```bash
 docker compose up --build
 ```
 
-Or run the FastAPI server directly in `backend/` with hot-reload:
+Or run the FastAPI server directly in `backend/` with hot-reload (or `just dev` from the repository root):
 
 ```bash
 uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload

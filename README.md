@@ -30,11 +30,18 @@ DocVault provides a flat, tag-driven document bucket with strict per-user isolat
    docker compose up --build
    ```
 
+   Or with [`just`](https://just.systems/) (run `just` to list all shortcuts):
+
+   ```bash
+   just up
+   just logs
+   ```
+
 3. Verify the API is running:
    - Health check: `http://localhost:8000/health`
    - Interactive OpenAPI docs: `http://localhost:8000/docs`
 
-4. Run backend lint and tests inside the running container:
+4. Run backend lint and tests (locally with `just lint` / `just test`, or inside the running container):
 
    ```bash
    docker compose exec backend uv run ruff check .
