@@ -22,13 +22,24 @@ DATABASE_URL=postgresql+asyncpg://docvault:change_me_in_local_env@localhost:5432
 CORS_ORIGINS=http://localhost:5173
 ```
 
-## Status
+## Running Locally
 
-Only the uv dependency setup and a placeholder `main.py` exist. There is no FastAPI app, Alembic config, or test suite yet.
+Start PostgreSQL and the backend together from the repository root with Docker Compose:
 
-## Checks (once source and tests exist)
+```bash
+docker compose up --build
+```
+
+Or run the FastAPI server directly in `backend/` with hot-reload:
+
+```bash
+uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+## Checks
 
 ```bash
 uv run ruff check .
+uv run ruff format --check .
 uv run pytest
 ```
